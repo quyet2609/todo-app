@@ -1,0 +1,73 @@
+.layout {
+  min-height: 100vh;
+}
+
+.logo {
+  float: left;
+  width: 120px;
+  height: 31px;
+  margin: 16px 24px 16px 0;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.site-layout-content {
+  background: #fff;
+  padding: 24px;
+  min-height: 280px;
+}
+
+.ant-layout-header {
+  display: flex;
+  align-items: center;
+}
+
+.ant-menu-horizontal {
+  flex: 1;
+}
+
+.ant-card {
+  margin-bottom: 16px;
+}
+
+.ant-card-head-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ant-descriptions-item-label {
+  font-weight: 600;
+}
+
+.ant-form-item-label > label {
+  font-weight: 600;
+}
+
+.ant-btn {
+  margin-right: 8px;
+}
+
+.ant-btn:last-child {
+  margin-right: 0;
+}
+
+.ant-empty {
+  margin: 50px 0;
+}
+
+.ant-tag {
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .ant-layout-content {
+    padding: 16px !important;
+  }
+  
+  .ant-card {
+    margin-bottom: 12px;
+  }
+  
+  .ant-btn {
+    margin-bottom: 8px;
+  }
+}
