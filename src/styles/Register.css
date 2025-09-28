@@ -1,0 +1,191 @@
+/* Register Page Styles - Extends Login.css */
+
+.register-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.register-floating-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.register-glass-card {
+  width: 450px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.8s ease-out;
+}
+
+.register-avatar-container {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+  animation: pulse 2s infinite;
+}
+
+.register-title {
+  color: white !important;
+  margin-bottom: 8px !important;
+  font-weight: 600 !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+}
+
+.register-subtitle {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 16px !important;
+}
+
+.register-input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px !important;
+  color: white !important;
+  height: 48px !important;
+}
+
+.register-input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.register-input:focus {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1) !important;
+}
+
+.register-password {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px !important;
+}
+
+.register-password:focus-within {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1) !important;
+}
+
+.register-password input {
+  background: transparent !important;
+  color: white !important;
+}
+
+.register-password input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.register-button {
+  height: 48px !important;
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+.register-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6) !important;
+}
+
+.register-link {
+  color: #fff !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  margin-left: 4px !important;
+}
+
+.register-link-text {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.register-icon {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Password strength indicator */
+.password-strength {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.password-strength.weak {
+  color: #ff6b6b;
+}
+
+.password-strength.medium {
+  color: #fdcb6e;
+}
+
+.password-strength.strong {
+  color: #00b894;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .register-glass-card {
+    width: 90%;
+    margin: 0 20px;
+  }
+  
+  .register-container {
+    padding: 20px;
+  }
+  
+  .register-avatar-container {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .register-title {
+    font-size: 24px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-glass-card {
+    width: 95%;
+    margin: 0 10px;
+  }
+  
+  .register-input,
+  .register-password {
+    height: 44px !important;
+  }
+  
+  .register-button {
+    height: 44px !important;
+  }
+}

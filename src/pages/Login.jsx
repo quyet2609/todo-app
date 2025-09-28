@@ -2,8 +2,9 @@ import React from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
 import { Form, Input, Button, Card, message, Typography } from 'antd';
-import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
+import { UserOutlined, LockOutlined, MailOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
 import { login } from '../features/authSlice';
+import '../styles/Login.css';
 
 const { Title, Text } = Typography;
 
@@ -30,19 +31,25 @@ const Login = () => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   return (
-    <div style={{ 
-      display: 'flex', 
-      justifyContent: 'center', 
-      alignItems: 'center', 
-      minHeight: '100vh',
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
-    }}>
-      <Card style={{ width: 400, boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
-        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <Title level={2} style={{ color: '#1890ff', marginBottom: '8px' }}>
+    <div className="login-container">
+      {/* Floating particles background */}
+      <div className="floating-bg" />
+
+      {/* Glassmorphism card */}
+      <Card 
+        className="glass-card"
+        bodyStyle={{ padding: '40px' }}
+      >
+        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <div className="avatar-container">
+            <UserOutlined style={{ fontSize: '32px', color: 'white' }} />
+          </div>
+          <Title level={2} className="login-title">
             Đăng Nhập
           </Title>
-          <Text type="secondary">Chào mừng bạn quay trở lại Todo App</Text>
+          <Text className="login-subtitle">
+            Chào mừng bạn quay trở lại Todo App
+          </Text>
         </div>
 
         <Form
@@ -60,9 +67,10 @@ const Login = () => {
             ]}
           >
             <Input 
-              prefix={<MailOutlined />} 
+              prefix={<MailOutlined className="login-icon" />} 
               placeholder="Email" 
               type="email"
+              className="login-input"
             />
           </Form.Item>
 
@@ -73,20 +81,33 @@ const Login = () => {
             ]}
           >
             <Input.Password 
-              prefix={<LockOutlined />} 
+              prefix={<LockOutlined className="login-icon" />} 
               placeholder="Mật khẩu"
+              className="login-password"
+              iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
             />
           </Form.Item>
 
-          <Form.Item>
-            <Button type="primary" htmlType="submit" block>
+          <Form.Item style={{ marginTop: '32px' }}>
+            <Button 
+              type="primary" 
+              htmlType="submit" 
+              block
+              className="login-button"
+            >
               Đăng Nhập
             </Button>
           </Form.Item>
 
-          <div style={{ textAlign: 'center' }}>
-            <Text>
-              Chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link>
+          <div style={{ textAlign: 'center', marginTop: '24px' }}>
+            <Text className="login-link-text">
+              Chưa có tài khoản? 
+              <Link 
+                to="/register" 
+                className="login-link"
+              >
+                Đăng ký ngay
+              </Link>
             </Text>
           </div>
         </Form>
@@ -96,3 +117,4 @@ const Login = () => {
 };
 
 export default Login;
+

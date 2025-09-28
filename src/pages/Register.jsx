@@ -2,8 +2,9 @@ import React from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
 import { Form, Input, Button, Card, message, Typography } from 'antd';
-import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
+import { UserOutlined, LockOutlined, MailOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
 import { register } from '../features/authSlice';
+import '../styles/Register.css';
 
 const { Title, Text } = Typography;
 
@@ -31,19 +32,25 @@ const Register = () => {
   const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$/;
 
   return (
-    <div style={{ 
-      display: 'flex', 
-      justifyContent: 'center', 
-      alignItems: 'center', 
-      minHeight: '100vh',
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
-    }}>
-      <Card style={{ width: 400, boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
-        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <Title level={2} style={{ color: '#1890ff', marginBottom: '8px' }}>
+    <div className="register-container">
+      {/* Floating particles background */}
+      <div className="register-floating-bg" />
+
+      {/* Glassmorphism card */}
+      <Card 
+        className="register-glass-card"
+        bodyStyle={{ padding: '40px' }}
+      >
+        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <div className="register-avatar-container">
+            <UserOutlined style={{ fontSize: '32px', color: 'white' }} />
+          </div>
+          <Title level={2} className="register-title">
             Đăng Ký
           </Title>
-          <Text type="secondary">Tạo tài khoản mới để sử dụng Todo App</Text>
+          <Text className="register-subtitle">
+            Tạo tài khoản mới để sử dụng Todo App
+          </Text>
         </div>
 
         <Form
@@ -61,9 +68,10 @@ const Register = () => {
             ]}
           >
             <Input 
-              prefix={<MailOutlined />} 
+              prefix={<MailOutlined className="register-icon" />} 
               placeholder="Email" 
               type="email"
+              className="register-input"
             />
           </Form.Item>
 
@@ -78,8 +86,10 @@ const Register = () => {
             ]}
           >
             <Input.Password 
-              prefix={<LockOutlined />} 
+              prefix={<LockOutlined className="register-icon" />} 
               placeholder="Mật khẩu"
+              className="register-password"
+              iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
             />
           </Form.Item>
 
@@ -99,20 +109,33 @@ const Register = () => {
             ]}
           >
             <Input.Password 
-              prefix={<LockOutlined />} 
+              prefix={<LockOutlined className="register-icon" />} 
               placeholder="Xác nhận mật khẩu"
+              className="register-password"
+              iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
             />
           </Form.Item>
 
-          <Form.Item>
-            <Button type="primary" htmlType="submit" block>
+          <Form.Item style={{ marginTop: '32px' }}>
+            <Button 
+              type="primary" 
+              htmlType="submit" 
+              block
+              className="register-button"
+            >
               Đăng Ký
             </Button>
           </Form.Item>
 
-          <div style={{ textAlign: 'center' }}>
-            <Text>
-              Đã có tài khoản? <Link to="/login">Đăng nhập ngay</Link>
+          <div style={{ textAlign: 'center', marginTop: '24px' }}>
+            <Text className="register-link-text">
+              Đã có tài khoản? 
+              <Link 
+                to="/login" 
+                className="register-link"
+              >
+                Đăng nhập ngay
+              </Link>
             </Text>
           </div>
         </Form>
@@ -122,3 +145,4 @@ const Register = () => {
 };
 
 export default Register;
+

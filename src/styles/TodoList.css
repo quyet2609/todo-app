@@ -1,0 +1,285 @@
+/* TodoList Page Styles */
+
+.todo-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.todo-header {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.todo-title {
+  color: white !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.todo-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.todo-add-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  height: 40px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+.todo-add-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6) !important;
+}
+
+.todo-logout-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+  border-radius: 12px !important;
+  height: 40px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.todo-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-1px) !important;
+}
+
+.todo-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  margin-bottom: 16px !important;
+  transition: all 0.3s ease !important;
+  overflow: hidden !important;
+}
+
+.todo-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+.todo-card-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #333 !important;
+  margin: 0 !important;
+}
+
+.todo-status-tag {
+  border-radius: 20px !important;
+  font-weight: 600 !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+}
+
+.todo-status-done {
+  background: linear-gradient(135deg, #4CAF50, #45a049) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.todo-status-pending {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.todo-content {
+  color: #666 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  margin: 12px 0 !important;
+}
+
+.todo-meta {
+  font-size: 12px !important;
+  color: #999 !important;
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid #f0f0f0 !important;
+}
+
+.todo-actions-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.todo-action-btn {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+  height: 32px !important;
+  font-size: 12px !important;
+}
+
+.todo-view-btn {
+  background: linear-gradient(135deg, #74b9ff, #0984e3) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.todo-view-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(116, 185, 255, 0.4) !important;
+}
+
+.todo-edit-btn {
+  background: linear-gradient(135deg, #fdcb6e, #e17055) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.todo-edit-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(253, 203, 110, 0.4) !important;
+}
+
+.todo-complete-btn {
+  background: linear-gradient(135deg, #00b894, #00a085) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.todo-complete-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 184, 148, 0.4) !important;
+}
+
+.todo-uncomplete-btn {
+  background: linear-gradient(135deg, #fd79a8, #e84393) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.todo-uncomplete-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(253, 121, 168, 0.4) !important;
+}
+
+.todo-delete-btn {
+  background: linear-gradient(135deg, #e17055, #d63031) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.todo-delete-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(225, 112, 85, 0.4) !important;
+}
+
+.todo-empty-container {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.todo-empty-card {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 20px !important;
+  padding: 40px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+}
+
+.todo-empty-title {
+  color: white !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  margin-bottom: 16px !important;
+}
+
+.todo-empty-description {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 16px !important;
+  margin-bottom: 24px !important;
+}
+
+.todo-empty-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  height: 44px !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+.todo-empty-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .todo-container {
+    padding: 16px;
+  }
+  
+  .todo-header {
+    padding: 20px;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .todo-title {
+    font-size: 24px !important;
+  }
+  
+  .todo-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .todo-actions-group {
+    justify-content: center;
+  }
+  
+  .todo-card {
+    margin-bottom: 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .todo-container {
+    padding: 12px;
+  }
+  
+  .todo-header {
+    padding: 16px;
+  }
+  
+  .todo-title {
+    font-size: 20px !important;
+  }
+  
+  .todo-action-btn {
+    height: 28px !important;
+    font-size: 11px !important;
+  }
+  
+  .todo-add-btn,
+  .todo-logout-btn {
+    height: 36px !important;
+  }
+}
